@@ -1,0 +1,57 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2 class="text-center mb-3 fw-bold">Verify Your Email 🔐</h2>
+    <p class="text-center text-muted mb-4 tagline">
+      Enter your email to receive a 4-digit OTP
+    </p>
+
+    <!-- Email Field -->
+    <div class="mb-3">
+      <label class="form-label">Email Address</label>
+      <input
+        type="email"
+        class="form-control"
+        [(ngModel)]="email"
+        name="email"
+        placeholder="Enter your email"
+      />
+    </div>
+
+    <!-- Send OTP Button -->
+    <button
+      class="btn btn-reset w-100 mb-3"
+      [disabled]="isLoading"
+      (click)="sendOtp()"
+    >
+      {{ isLoading ? 'Sending...' : 'Send OTP' }}
+    </button>
+
+    <!-- OTP Input (after OTP sent) -->
+    <div *ngIf="otpSent" class="fade-in">
+      <label class="form-label">Enter OTP</label>
+      <input
+        type="text"
+        maxlength="4"
+        class="form-control mb-3"
+        [(ngModel)]="enteredOtp"
+        placeholder="Enter 4-digit OTP"
+      />
+      <button class="btn btn-register w-100" (click)="verifyOtp()">
+        Verify OTP
+      </button>
+    </div>
+
+    <!-- ✅ Message (red for error, green for success) -->
+    <div
+      class="text-center mt-3 fade-in"
+      [ngClass]="{ 'text-danger': isError, 'text-success': !isError && message }"
+    >
+      {{ message }}
+    </div>
+
+    <!-- Back link -->
+    <div class="text-center mt-3">
+      <a routerLink="/login" class="text-link fw-bold">Back to Login</a>
+    </div>
+  </div>
+</div>

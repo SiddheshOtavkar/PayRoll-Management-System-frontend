@@ -1,0 +1,63 @@
+<div class="org-table">
+  <!-- HEADER -->
+  <div class="toolbar">
+    <h3>🏢 Organizations</h3>
+    <div class="filters">
+      <select [(ngModel)]="filterStatus" (change)="filter(filterStatus)">
+        <option value="">All</option>
+        <option value="PENDING">Pending</option>
+        <option value="VERIFIED">Verified</option>
+        <option value="REJECTED">Rejected</option>
+      </select>
+      <button class="btn-refresh" (click)="loadOrganizations()">⟳ Refresh</button>
+    </div>
+  </div>
+
+  <!-- LOADING STATE -->
+  <div *ngIf="loading" class="loading">Loading organizations...</div>
+
+  <!-- TABLE -->
+  <div class="table-container" *ngIf="!loading && orgs.length > 0">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Contact</th>
+          <th>Bank ID</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let o of orgs">
+          <td>{{ o.orgId }}</td>
+          <td>{{ o.orgName }}</td>
+          <td>{{ o.contactEmail }}</td>
+          <td>{{ o.bankId || '—' }}</td>
+          <td>
+            <span
+              [class.status-pending]="o.status === 'PENDING'"
+              [class.status-verified]="o.status === 'VERIFIED'"
+              [class.status-rejected]="o.status === 'REJECTED'"
+              >{{ o.status }}</span
+            >
+          </td>
+          <td class="actions">
+            <button
+              *ngIf="o.status !== 'VERIFIED'"
+              class="btn-verify"
+              (click)="verify(o.orgId)"
+            >
+              ✅ Verify
+            </button>
+            <button class="btn-deactivate" (click)="deactivate(o.orgId)">🚫 Deactivate</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- EMPTY STATE -->
+  <div *ngIf="!loading && orgs.length === 0" class="empty">No organizations found.</div>
+</div>

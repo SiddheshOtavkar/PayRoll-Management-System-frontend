@@ -1,0 +1,86 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <h2 class="text-center mb-3 fw-bold">Welcome Back 👋</h2>
+    <p class="text-center text-muted mb-4 tagline">
+      Login to your Payroll Dashboard
+    </p>
+
+    <form (ngSubmit)="login()" #loginForm="ngForm" novalidate>
+      <!-- Username -->
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="username"
+          name="username"
+          placeholder="Enter your username"
+          required
+        />
+        <div *ngIf="usernameError" class="error-text">{{ usernameError }}</div>
+      </div>
+
+      <!-- Password -->
+      <div class="mb-3 position-relative">
+        <label class="form-label">Password</label>
+        <div class="input-wrapper">
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            class="form-control"
+            [(ngModel)]="password"
+            name="password"
+            placeholder="Enter your password"
+            required
+          />
+          <span class="toggle-password" (click)="togglePasswordVisibility()">
+            <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+          </span>
+        </div>
+        <div *ngIf="passwordError" class="error-text">{{ passwordError }}</div>
+      </div>
+
+      <!-- 🧩 Custom CAPTCHA -->
+      <div class="mb-3">
+        <label class="form-label">Captcha</label>
+        <div class="captcha-box">
+          <span class="captcha-text">{{ captchaCode }}</span>
+          <button type="button" class="refresh-btn" (click)="generateCaptcha()">
+            <i class="bi bi-arrow-clockwise"></i>
+          </button>
+        </div>
+        <input
+          type="text"
+          class="form-control mt-2"
+          [(ngModel)]="captchaInput"
+          name="captcha"
+          placeholder="Enter captcha here"
+        />
+        <div *ngIf="captchaError" class="error-text">{{ captchaError }}</div>
+      </div>
+
+      <!-- Error Box -->
+      <div *ngIf="invalidCreds" class="error-box">
+        <i class="bi bi-exclamation-circle me-1"></i>{{ invalidCreds }}
+      </div>
+
+      <!-- Login Button -->
+      <button
+        type="submit"
+        class="btn btn-login w-100 mt-2"
+        [disabled]="isLoading"
+      >
+        {{ isLoading ? 'Logging in...' : 'Login' }}
+      </button>
+
+      <!-- Links -->
+      <div class="text-center mt-3">
+        <a routerLink="/forgot-password" class="text-link">Forgot Password?</a>
+      </div>
+
+      <div class="text-center mt-2">
+        <span>New User?</span>
+        <a routerLink="/register" class="text-link fw-bold">Register</a>
+      </div>
+    </form>
+  </div>
+</div>

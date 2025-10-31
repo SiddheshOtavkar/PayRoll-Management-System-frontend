@@ -1,0 +1,62 @@
+<div class="vendor-payment-container">
+  <h2>🏦 Vendor Payment</h2>
+
+  <form (ngSubmit)="onSubmit()" #paymentForm="ngForm" class="payment-form">
+    <div class="form-group">
+      <label>Organization Account Number</label>
+      <input
+        type="text"
+        [(ngModel)]="vendorPayment.orgAccount"
+        name="orgAccount"
+        required
+        placeholder="e.g., ICICI-ORG-00001"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Vendor Account Number</label>
+      <input
+        type="text"
+        [(ngModel)]="vendorPayment.vendorAccount"
+        name="vendorAccount"
+        required
+        placeholder="e.g., HDFC1234567890"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Vendor IFSC Code</label>
+      <input
+        type="text"
+        [(ngModel)]="vendorPayment.vendorIFSC"
+        name="vendorIFSC"
+        required
+        placeholder="e.g., HDFC0001234"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Amount (₹)</label>
+      <input
+        type="number"
+        [(ngModel)]="vendorPayment.amount"
+        name="amount"
+        required
+        placeholder="Enter amount"
+      />
+    </div>
+
+    <div class="form-group">
+      <label>Remarks</label>
+      <textarea
+        [(ngModel)]="vendorPayment.remarks"
+        name="remarks"
+        placeholder="Payment remarks (optional)"
+      ></textarea>
+    </div>
+
+    <button type="submit" class="btn-submit" [disabled]="isSubmitting">
+      {{ isSubmitting ? 'Processing...' : '💸 Pay Vendor' }}
+    </button>
+  </form>
+</div>

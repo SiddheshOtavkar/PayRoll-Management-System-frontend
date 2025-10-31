@@ -1,0 +1,64 @@
+<div class="kyc-container">
+  <h3>Organization KYC Documents</h3>
+
+  <div *ngIf="isLoading" class="loading">Loading KYC data...</div>
+
+  <div *ngIf="!isLoading && organizations.length > 0">
+    <div class="org-card" *ngFor="let org of organizations">
+      <div class="org-header" (click)="toggleOrgDocs(org.orgId)">
+        <div class="org-info">
+          <h4>{{ org.orgName }}</h4>
+          <p>
+            <strong>Email:</strong> {{ org.contactEmail }} |
+            <strong>Phone:</strong> {{ org.contactNumber }}
+          </p>
+        </div>
+        <button class="btn-toggle">
+          {{ expandedOrgId === org.orgId ? 'Hide Docs ▲' : 'View Docs ▼' }}
+        </button>
+      </div>
+
+      <!-- ===== KYC DOCS GRID ===== -->
+      <div class="doc-grid" *ngIf="expandedOrgId === org.orgId">
+        <div *ngIf="selectedOrgDocs.length > 0; else noDocs">
+          <div class="doc-card" *ngFor="let doc of selectedOrgDocs">
+            <!-- File Preview -->
+            <div class="preview">
+              <img
+                *ngIf="doc.fileType?.includes('image')"
+                [src]="doc.documentUrl"
+                alt="KYC Preview"
+              />
+              <div *ngIf="!doc.fileType?.includes('image')" class="file-icon">
+                📄
+              </div>
+            </div>
+
+            <p class="file-name">{{ doc.fileName }}</p>
+
+            <!-- Buttons -->
+            <div class="actions">
+              <button class="btn-view" (click)="openDocument(doc.documentUrl)">
+                View 🔗
+              </button>
+              <button
+                class="btn-download"
+                (click)="downloadDocument(doc.documentUrl, doc.fileName)"
+              >
+                Download ⬇️
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noDocs>
+          <p class="empty">No documents found for this organization.</p>
+        </ng-template>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && organizations.length === 0" class="empty">
+    No organizations with KYC documents found.
+  </div>
+</div>

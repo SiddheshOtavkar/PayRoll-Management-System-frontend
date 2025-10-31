@@ -1,0 +1,31 @@
+<div class="kyc-card">
+  <h3>Employee KYC</h3>
+
+  <div class="controls">
+    <input [(ngModel)]="employeeId" type="number" placeholder="Employee ID" />
+    <input type="file" (change)="onFileChange($event)" />
+    <button class="btn-primary" (click)="upload()" [disabled]="isLoading">Upload</button>
+    <button class="btn-ghost" (click)="fetchDocs()">Refresh</button>
+  </div>
+
+  <div class="docs">
+    <div *ngIf="isLoading" class="loading">Loading...</div>
+    <div *ngIf="!isLoading && docs.length === 0" class="empty">No docs found</div>
+
+    <div class="grid" *ngIf="!isLoading && docs.length">
+      <div class="doc" *ngFor="let d of docs">
+        <div class="thumb">
+          <img *ngIf="d.fileType?.includes('image')" [src]="d.documentUrl" alt="{{d.fileName}}" />
+          <div *ngIf="!d.fileType?.includes('image')" class="icon">📄</div>
+        </div>
+        <div class="meta">
+          <div class="name">{{ d.fileName }}</div>
+          <div class="actions">
+            <button (click)="view(d.documentUrl)">View</button>
+            <button (click)="download(d.documentUrl, d.fileName)">Download</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

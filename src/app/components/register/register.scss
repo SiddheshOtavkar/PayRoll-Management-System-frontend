@@ -1,0 +1,288 @@
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css');
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Poppins:wght@600;700&display=swap');
+
+/* ✅ Background & Centering */
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 160px);
+  background: linear-gradient(135deg, #e6f5f2, #e2f0f4, #f9fbfc);
+  padding: 1rem;
+}
+
+/* ✅ Glass Card */
+.auth-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  padding: 2rem;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.8s ease;
+  font-family: 'Open Sans', sans-serif;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  }
+}
+
+/* ✅ Headings */
+h2 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #114542;
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.tagline {
+  font-size: 0.95rem;
+  color: #6c757d;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+/* ✅ Two-field row */
+.form-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  .form-group {
+    flex: 1;
+  }
+}
+
+/* ✅ Labels & Inputs */
+.form-label {
+  font-weight: 600;
+  color: #0f3f3b;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+.form-control,
+.form-select {
+  border: 1px solid #c8d7d5;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  width: 100%;
+  transition: all 0.3s ease;
+
+  &:focus {
+    border-color: #20a39e;
+    box-shadow: 0 0 6px rgba(32, 163, 158, 0.3);
+  }
+}
+
+/* ✅ Fully Compatible Modern Dropdown */
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-color: #fff;
+  /* ✅ Separate arrow from gradient layer — fixes disappearing issue */
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%2320a39e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' viewBox='0 0 24 24'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"),
+    linear-gradient(135deg, #ffffff 0%, #f8fdfd 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 1rem center, left top;
+  background-size: 18px 18px, 100% 100%;
+  border: 1px solid #c8d7d5;
+  border-radius: 10px;
+  padding: 0.75rem 2.6rem 0.75rem 1rem;
+  font-size: 0.95rem;
+  color: #0f3f3b;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+
+  &:focus {
+    border-color: #20a39e;
+    outline: none;
+    box-shadow: 0 0 6px rgba(32, 163, 158, 0.3);
+  }
+
+  /* Hover smoothness (desktop only) */
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: #f9fdfd;
+      border-color: #20a39e;
+    }
+  }
+
+  option {
+    color: #0f3f3b;
+    font-weight: 500;
+  }
+}
+
+/* ✅ Mobile Optimization (fix flicker + keep arrow visible) */
+@media (max-width: 600px) {
+  .form-select {
+    background-position: right 0.8rem center, left top;
+    background-size: 16px 16px, 100% 100%;
+    transition: none;
+    box-shadow: none;
+    font-size: 0.9rem;
+    padding-right: 2.3rem;
+  }
+}
+
+
+/* ✅ Password Input with Eye Icon */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  input.form-control {
+    padding-right: 2.5rem;
+    height: 45px;
+  }
+
+  .toggle-password {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #777;
+    cursor: pointer;
+    transition: 0.3s;
+
+    i {
+      font-size: 1.1rem;
+    }
+
+    &:hover {
+      color: #20a39e;
+      transform: translateY(-50%) scale(1.1);
+    }
+  }
+}
+
+/* ✅ Error & Success Messages */
+.error-text {
+  font-size: 0.82rem;
+  color: #d9534f;
+  margin-top: 4px;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.error-box {
+  background: rgba(217, 83, 79, 0.1);
+  color: #c0392b;
+  border-left: 3px solid #c0392b;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  animation: shake 0.4s ease;
+}
+
+.success-box {
+  background: rgba(32, 163, 158, 0.1);
+  color: #148f89;
+  border-left: 3px solid #20a39e;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  animation: fadeIn 0.4s ease;
+}
+
+/* ✅ Button */
+.btn-register {
+  background: linear-gradient(90deg, #20a39e, #2bb5ae);
+  border: none;
+  border-radius: 10px;
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: linear-gradient(90deg, #1e918c, #259b95);
+    transform: scale(1.02);
+    box-shadow: 0 4px 10px rgba(32, 163, 158, 0.4);
+  }
+}
+
+/* ✅ Links */
+.text-link {
+  color: #20a39e;
+  font-weight: 600;
+  text-decoration: none;
+  transition: 0.3s;
+
+  &:hover {
+    color: #17837f;
+    text-decoration: underline;
+  }
+}
+
+/* ✅ Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-5px);
+  }
+  40%, 80% {
+    transform: translateX(5px);
+  }
+}
+
+/* ✅ Mobile Responsive Fixes */
+@media (max-width: 768px) {
+  .auth-card {
+    width: 90%;
+    padding: 1.6rem;
+  }
+
+  .form-row {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .form-select {
+    background-position: right 0.8rem center;
+    background-size: 16px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 1.3rem;
+    max-width: 330px;
+    border-radius: 12px;
+  }
+
+  h2 {
+    font-size: 1.3rem;
+  }
+
+  .form-select {
+    font-size: 0.9rem;
+    padding-right: 2.3rem;
+  }
+}

@@ -1,0 +1,42 @@
+.kyc-view-container {
+  padding: 2rem;
+  background: #f9fcfb;
+  min-height: 80vh;
+
+  h2 {
+    color: #0a5446;
+    margin-bottom: 1.5rem;
+  }
+
+  .employee-card {
+    background: #fff;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+
+    .emp-header {
+      padding: 0.8rem 1.2rem;
+      background: #e7f5f2;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 500;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .docs-list {
+      padding: 1rem;
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+
+        th, td {
+          padding: 0.6rem;
+          text-align: left;
+          border-bottom: 1px solid #ddd;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,96 @@
+.employee-management {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.4s ease;
+
+  h2 {
+    color: #0a5446;
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    button {
+      background: #e6f5f2;
+      border: none;
+      border-radius: 10px;
+      padding: 0.6rem 1.2rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #0a5446;
+      transition: 0.3s;
+
+      &.active {
+        background: linear-gradient(90deg, #0a7956, #16a085);
+        color: white;
+      }
+
+      &:hover {
+        transform: scale(1.03);
+      }
+    }
+  }
+
+  .employee-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+
+    th, td {
+      border-bottom: 1px solid #e0e0e0;
+      padding: 0.8rem;
+      text-align: left;
+    }
+
+    th {
+      color: #0a5446;
+      font-weight: 600;
+    }
+
+    .status {
+      font-weight: 600;
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+
+      &.pending {
+        background: #fff3cd;
+        color: #856404;
+      }
+
+      &.approved {
+        background: #d4edda;
+        color: #0a7956;
+      }
+    }
+
+    .btn-approve {
+      background: linear-gradient(90deg, #0a7956, #16a085);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 0.4rem 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+
+      &:hover {
+        transform: scale(1.05);
+        box-shadow: 0 3px 8px rgba(22, 160, 133, 0.3);
+      }
+    }
+  }
+
+  .empty {
+    text-align: center;
+    color: #777;
+    font-weight: 500;
+    margin-top: 1.5rem;
+  }
+}

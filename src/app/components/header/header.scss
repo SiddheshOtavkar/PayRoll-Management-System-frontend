@@ -1,0 +1,164 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Playfair+Display:wght@600;700&display=swap');
+
+.custom-navbar {
+  background: linear-gradient(90deg, #1b7f79, #23b8ac);
+  padding: 0.7rem 1rem;
+  box-shadow: 0 4px 15px rgba(27, 127, 121, 0.22);
+  position: sticky;
+  top: 0;
+  z-index: 1100;
+
+  .container-fluid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+
+    .brand-title {
+      color: #fefefe;
+      font-weight: 700;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand-highlight {
+      margin-left: 6px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-style: italic;
+      background: linear-gradient(90deg, #f6c90e, #f4a261);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 1px 8px rgba(255, 185, 54, 0.22);
+      padding-right: 2px; /* fixes half 't' cut issue */
+    }
+  }
+
+  .navbar-toggler {
+    border: none;
+    background: transparent;
+    display: none;
+    margin-left: auto;
+
+    .toggler-icon {
+      font-size: 1.6rem;
+      color: #fff;
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: none;
+    }
+  }
+
+  .nav-buttons {
+    margin-left: auto;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn-outline-light {
+    border: 1px solid #ffe8a3;
+    border-radius: 20px;
+    color: #ffe8a3 !important;
+    font-weight: 600;
+    padding: 0.4rem 1.2rem;
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: linear-gradient(90deg, #ffe8a3, #f4a261);
+      color: #1b7f79 !important;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 6px 18px rgba(255, 185, 54, 0.16);
+    }
+  }
+}
+
+/* ✅ MOBILE VIEW */
+@media (max-width: 992px) {
+  .custom-navbar {
+    padding: 0.6rem 1rem;
+
+    .container-fluid {
+      flex-wrap: nowrap; /* brand + toggler same line */
+    }
+
+    .navbar-brand {
+      font-size: 1.3rem;
+    }
+
+    .navbar-toggler {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: auto;
+    }
+  }
+
+  /* ✅ Dropdown with dark teal gradient */
+  .custom-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(180deg, #d0efec 0%, #b5e5de 50%, #9adbd2 100%);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+    border-radius: 0 0 12px 12px;
+    text-align: center;
+    padding: 1rem 0.5rem;
+    animation: dropdownSlide 0.35s ease;
+    z-index: 1050;
+  }
+
+  .custom-collapse.show {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    width: 100%;
+  }
+
+  .btn-outline-light {
+    width: 85%;
+    text-align: center;
+    border-radius: 10px;
+    padding: 0.65rem 0;
+    color: #1b7f79 !important;
+    border: 1.5px solid #1b7f79;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.95);
+    transition: all 0.25s ease;
+
+    &:hover {
+      background: linear-gradient(90deg, #1b7f79, #23b8ac);
+      color: #fff !important;
+      transform: scale(1.03);
+      box-shadow: 0 4px 10px rgba(27, 127, 121, 0.25);
+    }
+  }
+
+  @keyframes dropdownSlide {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}

@@ -1,0 +1,70 @@
+<div class="admins-container">
+  <h3>All Admins Overview</h3>
+
+  <div class="filter-bar">
+    <button [class.active]="activeFilter === 'ALL'" (click)="filterByRole('ALL')">All</button>
+    <button [class.active]="activeFilter === 'ROLE_SYSTEM_ADMIN'" (click)="filterByRole('ROLE_SYSTEM_ADMIN')">System Admins</button>
+    <button [class.active]="activeFilter === 'ROLE_BANK_ADMIN'" (click)="filterByRole('ROLE_BANK_ADMIN')">Bank Admins</button>
+    <button [class.active]="activeFilter === 'ROLE_ORG_ADMIN'" (click)="filterByRole('ROLE_ORG_ADMIN')">Org Admins</button>
+  </div>
+
+  <div *ngIf="isLoading" class="loading">Loading admins...</div>
+
+  <table *ngIf="!isLoading && filteredAdmins.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let admin of filteredAdmins">
+        <td>{{ admin.userId }}</td>
+        <td>{{ admin.username }}</td>
+        <td>{{ admin.email }}</td>
+        <td>{{ admin.role.replace('ROLE_', '') }}</td>
+        <td>
+          <span [class.approved]="admin.approved" [class.pending]="!admin.approved">
+            {{ admin.approved ? 'Active ✅' : 'Inactive ⏳' }}
+          </span>
+        </td>
+        <td>
+          <!-- Approve Button -->
+          <button
+            *ngIf="!admin.approved"
+            class="btn-approve"
+            (click)="approveAdmin(admin)"
+          >
+            Approve
+          </button>
+
+          <!-- Deactivate Button -->
+          <button
+            *ngIf="admin.approved && admin.status === 'ACTIVE'"
+            class="btn-deactivate"
+            (click)="deactivateAdmin(admin)"
+          >
+            Deactivate
+          </button>
+
+          <!-- Activate Button -->
+          <button
+            *ngIf="admin.status === 'INACTIVE'"
+            class="btn-activate"
+            (click)="activateAdmin(admin)"
+          >
+            Activate
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!isLoading && filteredAdmins.length === 0" class="empty">
+    No admins found for this filter.
+  </div>
+</div>

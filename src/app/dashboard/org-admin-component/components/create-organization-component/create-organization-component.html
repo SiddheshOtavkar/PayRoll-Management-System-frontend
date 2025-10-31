@@ -1,0 +1,70 @@
+<div class="create-org-wrapper">
+
+  <!-- ✅ CREATE ORGANIZATION FORM (hidden after creation) -->
+  <div *ngIf="!isOrgCreated" class="create-org-card">
+    <div class="info-panel">
+      <h2>Welcome, Org Admin 👋</h2>
+      <p>Create your organization and upload necessary KYC documents.</p>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+
+    <div class="form-panel">
+      <h3>Create Organization</h3>
+      <form (ngSubmit)="submitOrganization()" #orgForm="ngForm" class="org-form">
+        <div class="form-group">
+          <label>Organization Name <span>*</span></label>
+          <input type="text" [(ngModel)]="organization.orgName" name="orgName" required />
+        </div>
+
+        <div class="form-group">
+          <label>Contact Email <span>*</span></label>
+          <input type="email" [(ngModel)]="organization.contactEmail" name="contactEmail" required />
+        </div>
+
+        <div class="form-group">
+          <label>Contact Number</label>
+          <input type="text" [(ngModel)]="organization.contactNumber" name="contactNumber" />
+        </div>
+
+        <div class="form-group">
+          <label>Address</label>
+          <textarea [(ngModel)]="organization.address" name="address" rows="2"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Select Bank <span>*</span></label>
+          <select [(ngModel)]="organization.bankId" name="bankId" required>
+            <option value="">-- Choose Bank --</option>
+            <option *ngFor="let bank of banks" [value]="bank.id">{{ bank.name }}</option>
+          </select>
+        </div>
+
+        <button type="submit" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Creating...' : 'Create Organization' }}
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ✅ UPLOAD SECTION -->
+  <div *ngIf="isOrgCreated && !isUploadComplete" class="upload-section">
+    <h3>Upload KYC Documents for Org ID: {{ createdOrgId }}</h3>
+    <input type="file" multiple (change)="onFilesSelected($event)" accept=".pdf,.jpg,.png,.jpeg" />
+
+    <div class="file-preview" *ngIf="selectedFiles.length > 0">
+      <p *ngFor="let file of selectedFiles">{{ file.name }}</p>
+    </div>
+
+    <button (click)="uploadDocsForCreatedOrg()" [disabled]="isUploading">
+      {{ isUploading ? 'Uploading...' : 'Upload Documents' }}
+    </button>
+  </div>
+
+  <!-- ✅ SUCCESS MESSAGE AFTER UPLOAD -->
+  <div *ngIf="isUploadComplete" class="upload-success">
+    <h3>✅ Documents Submitted Successfully!</h3>
+    <p>Your documents have been uploaded. Please wait for Bank Admin verification.</p>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+
+</div>

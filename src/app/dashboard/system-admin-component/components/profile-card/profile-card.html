@@ -1,0 +1,52 @@
+<div class="profile-container" *ngIf="profile; else loadingState">
+  <div class="profile-card">
+    <div class="profile-header">
+      <img
+        src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+        alt="System Admin"
+        class="avatar"
+      />
+      <div class="header-text">
+        <h2>{{ profile.firstName }} {{ profile.lastName }}</h2>
+        <p class="role-badge">
+          {{ profile.role?.replace('ROLE_', '').replace('_', ' ') }}
+        </p>
+      </div>
+    </div>
+
+    <div class="profile-details">
+      <div class="info-item">
+        <label>Email</label>
+        <p>{{ profile.email }}</p>
+      </div>
+      <div class="info-item">
+        <label>Username</label>
+        <p>{{ profile.username }}</p>
+      </div>
+      <div class="info-item">
+        <label>Phone</label>
+        <p>{{ profile.phone || 'N/A' }}</p>
+      </div>
+      <div class="info-item">
+        <label>Status</label>
+        <p>{{ profile.status }}</p>
+      </div>
+      <div class="info-item">
+        <label>Approved</label>
+        <p [class.approved]="profile.approved" [class.pending]="!profile.approved">
+          {{ profile.approved ? '✅ Yes' : '❌ No' }}
+        </p>
+      </div>
+      <div class="info-item">
+        <label>Last Login</label>
+        <p>{{ profile.lastLogin || 'Never' }}</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #loadingState>
+  <div class="loading-card">
+    <p>Loading profile...</p>
+  </div>
+</ng-template>

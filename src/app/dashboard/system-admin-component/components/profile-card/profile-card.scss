@@ -1,0 +1,139 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+.profile-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.profile-card {
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+  padding: 2rem;
+  width: 100%;
+  max-width: 600px;
+  font-family: 'Poppins', sans-serif;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  }
+
+  .profile-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border-bottom: 1px solid #e5f3f2;
+    padding-bottom: 1rem;
+    margin-bottom: 1.2rem;
+
+    .avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid #20b2aa;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.15);
+      object-fit: cover;
+    }
+
+    .header-text {
+      h2 {
+        font-size: 1.4rem;
+        color: #006d6f;
+        margin: 0;
+      }
+
+      .role-badge {
+        font-size: 0.9rem;
+        color: white;
+        background: #20b2aa;
+        padding: 0.2rem 0.6rem;
+        border-radius: 6px;
+        text-transform: capitalize;
+        display: inline-block;
+        margin-top: 0.4rem;
+      }
+    }
+  }
+
+  .profile-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+
+    .info-item {
+      background: #f6faf9;
+      border-radius: 10px;
+      padding: 0.8rem 1rem;
+      border: 1px solid #e0f2ef;
+
+      label {
+        display: block;
+        font-size: 0.8rem;
+        color: #007d7b;
+        font-weight: 600;
+        margin-bottom: 0.2rem;
+      }
+
+      p {
+        margin: 0;
+        color: #333;
+        font-size: 0.9rem;
+
+        &.approved {
+          color: #00b894;
+          font-weight: 600;
+        }
+
+        &.pending {
+          color: #e17055;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+/* LOADING STATE */
+.loading-card {
+  text-align: center;
+  background: #e9f7f6;
+  border-radius: 12px;
+  padding: 1rem;
+  color: #007d7b;
+  font-size: 1rem;
+  font-weight: 500;
+  box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.1);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .profile-card {
+    padding: 1.5rem;
+
+    .profile-details {
+      grid-template-columns: 1fr;
+    }
+
+    .avatar {
+      width: 75px;
+      height: 75px;
+    }
+  }
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

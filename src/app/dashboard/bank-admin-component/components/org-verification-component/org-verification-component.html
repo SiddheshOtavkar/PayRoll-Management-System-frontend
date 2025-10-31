@@ -1,0 +1,84 @@
+<div class="verify-container">
+  <h3>Organization Verification Panel</h3>
+
+  <!-- ====== TAB SWITCHER ====== -->
+  <div class="tab-buttons">
+    <button [class.active]="activeTab === 'pending'" (click)="setTab('pending')">
+      🕓 Pending Verification
+    </button>
+    <button [class.active]="activeTab === 'verified'" (click)="setTab('verified')">
+      ✅ Verified Organizations
+    </button>
+  </div>
+
+  <!-- ====== TABLE: Pending Organizations ====== -->
+  <div *ngIf="activeTab === 'pending'">
+    <table *ngIf="!isLoading && pendingOrgs.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Organization Name</th>
+          <th>Email</th>
+          <th>Contact</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let org of pendingOrgs">
+          <td data-label="ID">{{ org.orgId }}</td>
+          <td data-label="Organization">{{ org.orgName }}</td>
+          <td data-label="Email">{{ org.contactEmail }}</td>
+          <td data-label="Contact">{{ org.contactNumber }}</td>
+          <td data-label="Status"><span class="pending">PENDING</span></td>
+          <td data-label="Action">
+            <button class="btn-verify" (click)="verifyOrganization(org.orgId)">
+              Verify ✅
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="!isLoading && pendingOrgs.length === 0" class="empty">
+      🎉 No pending organizations to verify.
+    </div>
+  </div>
+
+  <!-- ====== TABLE: Verified Organizations ====== -->
+  <div *ngIf="activeTab === 'verified'">
+    <table *ngIf="!isLoading && verifiedOrgs.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Organization Name</th>
+          <th>Email</th>
+          <th>Contact</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let org of verifiedOrgs">
+          <td data-label="ID">{{ org.orgId }}</td>
+          <td data-label="Organization">{{ org.orgName }}</td>
+          <td data-label="Email">{{ org.contactEmail }}</td>
+          <td data-label="Contact">{{ org.contactNumber }}</td>
+          <td data-label="Status"><span class="verified">VERIFIED</span></td>
+          <td data-label="Action">
+            <button class="btn-deactivate" (click)="deactivateOrganization(org.orgId)">
+              Deactivate 🚫
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="!isLoading && verifiedOrgs.length === 0" class="empty">
+      No verified organizations available.
+    </div>
+  </div>
+
+  <!-- ====== LOADING ====== -->
+  <div *ngIf="isLoading" class="loading">Loading organizations...</div>
+</div>

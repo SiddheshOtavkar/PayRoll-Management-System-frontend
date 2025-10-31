@@ -1,0 +1,40 @@
+<div class="admin-table">
+  <div class="toolbar">
+    <h3>Admins</h3>
+    <button class="btn-refresh" (click)="loadAdmins()">↻ Refresh</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading admins...</div>
+
+  <div class="table-container" *ngIf="!loading && admins?.length">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of admins">
+          <td>{{ a.userId }}</td>
+          <td>{{ a.firstName }} {{ a.lastName }}</td>
+          <td>{{ a.email }}</td>
+          <td>{{ a.role?.replace('ROLE_', '').replace('_', ' ') }}</td>
+          <td [ngClass]="{ 'status-active': a.status === 'ACTIVE', 'status-inactive': a.status === 'INACTIVE' }">
+            {{ a.status }}
+          </td>
+          <td class="actions">
+            <button *ngIf="a.status === 'INACTIVE'" class="btn-activate" (click)="activate(a.userId)">Activate</button>
+            <button *ngIf="a.status === 'ACTIVE'" class="btn-deactivate" (click)="deactivate(a.userId)">Deactivate</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading && (!admins || admins.length === 0)" class="empty">No admins found.</div>
+</div>

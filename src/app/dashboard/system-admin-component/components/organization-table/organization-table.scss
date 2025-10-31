@@ -1,0 +1,256 @@
+.org-table {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: 0.3s ease all;
+  overflow: hidden;
+
+  /* ===== Toolbar ===== */
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+
+    h3 {
+      color: #0a6d68;
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin: 0;
+    }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+
+      select {
+        padding: 0.5rem 0.8rem;
+        border-radius: 8px;
+        border: 1px solid #d6f2f0;
+        background: #f7fdfc;
+        color: #0a6d68;
+        font-weight: 500;
+        font-size: 0.9rem;
+        outline: none;
+        transition: 0.3s;
+        &:focus {
+          border-color: #1b8e88;
+        }
+      }
+
+      .btn-refresh {
+        background: #1b8e88;
+        color: #fff;
+        border: none;
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.3s;
+        font-size: 0.9rem;
+        &:hover {
+          background: #14736f;
+        }
+      }
+    }
+  }
+
+  /* ===== Table Container ===== */
+  .table-container {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+    scrollbar-width: thin;
+    scrollbar-color: #21b2ac #e7f7f5;
+
+    &::-webkit-scrollbar {
+      height: 8px;
+    }
+    &::-webkit-scrollbar-track {
+      background: #f5fffd;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #21b2ac;
+      border-radius: 10px;
+    }
+  }
+
+  /* ===== Table ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+
+    th,
+    td {
+      padding: 0.8rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e8f3f2;
+      white-space: nowrap;
+    }
+
+    th {
+      background: #f2fcfb;
+      color: #08746e;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    td {
+      color: #333;
+      font-size: 0.9rem;
+      text-overflow: ellipsis;
+      overflow: hidden;
+    }
+
+    tr:hover {
+      background: #f9fefc;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+
+      button {
+        border: none;
+        border-radius: 8px;
+        padding: 0.4rem 0.8rem;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.3s;
+        font-size: 0.8rem;
+      }
+
+      .btn-verify {
+        background: #0c9a84;
+        color: #fff;
+        &:hover {
+          background: #087868;
+        }
+      }
+
+      .btn-deactivate {
+        background: #ffb703;
+        color: #003c3c;
+        &:hover {
+          background: #e0a000;
+        }
+      }
+    }
+
+    .status-pending {
+      color: #f48c06;
+      font-weight: 600;
+    }
+
+    .status-verified {
+      color: #00b894;
+      font-weight: 600;
+    }
+
+    .status-rejected {
+      color: #e63946;
+      font-weight: 600;
+    }
+  }
+
+  .loading,
+  .empty {
+    text-align: center;
+    color: #777;
+    font-size: 0.95rem;
+    padding: 1rem 0;
+  }
+
+  /* ===== Responsive Design ===== */
+
+  /* --- Tablets --- */
+  @media (max-width: 992px) {
+    padding: 1.2rem;
+
+    .toolbar {
+      flex-direction: column;
+      align-items: flex-start;
+
+      h3 {
+        font-size: 1.2rem;
+      }
+
+      .filters {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+
+    table {
+      font-size: 0.85rem;
+    }
+
+    .actions {
+      button {
+        font-size: 0.75rem;
+        padding: 0.35rem 0.7rem;
+      }
+    }
+  }
+
+  /* --- Mobiles --- */
+  @media (max-width: 600px) {
+    padding: 1rem;
+    border-radius: 12px;
+
+    .toolbar {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.6rem;
+
+      h3 {
+        font-size: 1rem;
+        text-align: center;
+        color: #006d6f;
+      }
+
+      .filters {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: stretch;
+
+        select,
+        .btn-refresh {
+          width: 100%;
+        }
+      }
+    }
+
+    .table-container {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      font-size: 0.8rem;
+      min-width: 550px;
+    }
+
+    .actions {
+      flex-direction: column;
+      align-items: flex-start;
+      button {
+        width: 100%;
+        padding: 0.5rem;
+      }
+    }
+
+    .loading,
+    .empty {
+      font-size: 0.9rem;
+      padding: 0.8rem 0;
+    }
+  }
+}

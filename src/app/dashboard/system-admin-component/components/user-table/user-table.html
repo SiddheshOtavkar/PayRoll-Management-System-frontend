@@ -1,0 +1,48 @@
+<div class="user-table">
+  <div class="toolbar">
+    <h3>Users</h3>
+    <button class="btn-refresh" (click)="loadUsers()">↻ Refresh</button>
+  </div>
+
+  <div *ngIf="loading" class="loading">Loading users...</div>
+
+  <div class="table-container" *ngIf="!loading && users?.length">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Username</th>
+          <th>Role</th>
+          <th>Status</th>
+          <!-- <th>Actions</th> -->
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of users">
+          <td>{{ u.userId }}</td>
+          <td>{{ u.firstName }} {{ u.lastName }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.username }}</td>
+          <td>{{ u.role?.replace('ROLE_', '').replace('_', ' ') }}</td>
+          <td [ngClass]="{ 'status-active': u.status === 'ACTIVE', 'status-inactive': u.status === 'INACTIVE' }">
+            {{ u.status }}
+          </td>
+          <!-- <td class="actions">
+            <button *ngIf="u.status === 'INACTIVE'" class="btn-activate" (click)="activate(u.userId)">
+              Activate
+            </button>
+            <button *ngIf="u.status === 'ACTIVE'" class="btn-deactivate" (click)="deactivate(u.userId)">
+              Deactivate
+            </button>
+          </td> -->
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading && (!users || users.length === 0)" class="empty">
+    No users found.
+  </div>
+</div>

@@ -1,0 +1,237 @@
+.verify-container {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.4s ease-in-out;
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+  font-family: 'Poppins', sans-serif;
+
+  h3 {
+    text-align: center;
+    color: #004d99;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+  }
+
+  /* ===== TAB BUTTONS ===== */
+  .tab-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    button {
+      background: #e8f4ff;
+      border: none;
+      border-radius: 12px;
+      padding: 0.7rem 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: #004d99;
+      transition: 0.3s ease;
+      font-size: 1rem;
+
+      &.active {
+        background: linear-gradient(90deg, #004d99, #007acc);
+        color: white;
+        transform: scale(1.05);
+      }
+
+      &:hover {
+        background: linear-gradient(90deg, #005fb3, #0099cc);
+        color: white;
+      }
+    }
+  }
+
+  /* ===== TABLE (Desktop) ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 1rem;
+      border-bottom: 1px solid #e6f0ff;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: #f2f8ff;
+      color: #004d99;
+      font-weight: 600;
+    }
+
+    td {
+      color: #333;
+    }
+
+    .pending,
+    .verified {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .pending {
+      background: rgba(243, 156, 18, 0.1);
+      color: #f39c12;
+    }
+
+    .verified {
+      background: rgba(46, 204, 113, 0.1);
+      color: #2ecc71;
+    }
+  }
+
+  /* ===== BUTTON STYLES ===== */
+  .btn-verify,
+  .btn-deactivate {
+    border: none;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: white;
+    transition: 0.3s ease;
+  }
+
+  .btn-verify {
+    background: linear-gradient(90deg, #28a745, #34ce57);
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  .btn-deactivate {
+    background: linear-gradient(90deg, #dc3545, #f06565);
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+
+  .empty,
+  .loading {
+    text-align: center;
+    color: #777;
+    font-size: 1rem;
+    padding: 1rem;
+  }
+
+  /* ===== MOBILE OPTIMIZATION ===== */
+  @media (max-width: 768px) {
+    padding: 1rem 0.5rem;
+
+    table,
+    thead,
+    tbody,
+    th,
+    td,
+    tr {
+      display: block;
+    }
+
+    thead {
+      display: none;
+    }
+
+    tr {
+      background: linear-gradient(135deg, #f9fcff, #eef7ff);
+      margin-bottom: 1rem;
+      border-radius: 14px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      padding: 1rem;
+      border: 1px solid #e0f0ff;
+      animation: fadeIn 0.5s ease-in;
+    }
+
+    td {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+      color: #333;
+
+      &::before {
+        content: attr(data-label);
+        font-weight: 600;
+        color: #004d99;
+        flex: 0 0 40%;
+        text-align: left;
+      }
+
+      /* prevent wrapping issues */
+      &:last-child {
+        justify-content: flex-start;
+        gap: 0.8rem;
+      }
+    }
+
+    /* Compact button styles for mobile */
+    .btn-verify,
+    .btn-deactivate {
+      width: auto;
+      min-width: 90px;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.8rem;
+      border-radius: 10px;
+      margin-top: 0.3rem;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      white-space: nowrap;
+    }
+
+    .btn-deactivate {
+      background: linear-gradient(90deg, #d63031, #ff7675);
+      font-size: 0.78rem;
+    }
+
+    .pending,
+    .verified {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+    }
+
+    .tab-buttons {
+      flex-direction: column;
+      align-items: stretch;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: white;
+      padding: 0.5rem;
+      border-bottom: 1px solid #e0f0ff;
+
+      button {
+        width: 100%;
+        padding: 0.9rem;
+        border-radius: 10px;
+        font-size: 0.95rem;
+      }
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.8rem;
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

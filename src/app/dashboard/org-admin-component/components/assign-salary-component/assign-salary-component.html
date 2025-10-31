@@ -1,0 +1,39 @@
+<div class="assign-salary">
+  <h2>💼 Assign Salary</h2>
+
+  <div *ngIf="isLoading" class="loading">Loading employees...</div>
+
+  <table *ngIf="!isLoading && nonSalariedEmployees.length > 0" class="salary-table">
+    <thead>
+      <tr>
+        <th>Employee ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Designation</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of nonSalariedEmployees">
+        <td>{{ emp.userId }}</td>
+        <td>{{ emp.username }}</td>
+        <td>{{ emp.email }}</td>
+        <td>
+          <select #designation>
+            <option value="">Select</option>
+            <option *ngFor="let d of designations" [value]="d">{{ d }}</option>
+          </select>
+        </td>
+        <td>
+          <button class="btn-assign" (click)="assignSalary(emp, designation.value)">
+            Assign Salary
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!isLoading && nonSalariedEmployees.length === 0" class="empty">
+    🎉 All employees have been assigned salaries.
+  </p>
+</div>

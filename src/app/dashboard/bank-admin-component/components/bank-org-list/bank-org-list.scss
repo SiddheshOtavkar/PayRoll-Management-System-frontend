@@ -1,0 +1,127 @@
+.org-card {
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.4s ease-in-out;
+  width: 100%;
+  max-width: 1000px;
+  margin: auto;
+
+  h3 {
+    margin-bottom: 1.5rem;
+    color: #004d99;
+    font-weight: 600;
+    text-align: center;
+    font-size: 1.3rem;
+  }
+
+  .loading {
+    text-align: center;
+    color: #666;
+    font-size: 1rem;
+    padding: 1rem;
+  }
+
+  .table-wrapper {
+    overflow-x: auto;
+  }
+
+  .org-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+
+    th, td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid #e6f0ff;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: #f2f8ff;
+      color: #004d99;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      color: #333;
+    }
+
+    .pending {
+      color: #f39c12;
+      font-weight: 600;
+    }
+
+    .verified {
+      color: #2ecc71;
+      font-weight: 600;
+    }
+  }
+
+  /* EMPTY STATE */
+  .empty {
+    text-align: center;
+    color: #888;
+    font-size: 0.95rem;
+    padding: 1rem;
+  }
+
+  /* ===== MOBILE CARD VIEW ===== */
+  .org-card-mobile {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    .org-table {
+      display: none;
+    }
+
+    .org-card-mobile {
+      display: block;
+      background: #f9fcff;
+      border-radius: 14px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid #e2ecf9;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      animation: fadeIn 0.4s ease-in-out;
+
+      .org-field {
+        font-size: 0.9rem;
+        color: #333;
+        margin-bottom: 0.5rem;
+
+        strong {
+          color: #004d99;
+          margin-right: 4px;
+        }
+
+        .pending {
+          color: #e67e22;
+          font-weight: 600;
+        }
+
+        .verified {
+          color: #27ae60;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,290 @@
+/* 🌿 Base Wrapper */
+.create-org-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #eaf8f5, #f7fbfa);
+  padding: 4rem 1.5rem;
+  min-height: calc(100vh - 120px); // ✅ ensures space above footer
+  box-sizing: border-box;
+  gap: 2rem;
+}
+
+/* 💼 Create Organization Card */
+.create-org-card {
+  display: flex;
+  flex-direction: row;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  max-width: 950px;
+  width: 100%;
+  overflow: hidden;
+  animation: fadeIn 0.6s ease;
+  transition: all 0.4s ease;
+}
+
+/* 🟩 LEFT INFO PANEL */
+.info-panel {
+  flex: 1;
+  background: linear-gradient(180deg, #0a7956, #16a085);
+  color: white;
+  padding: 2.2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+
+  h2 {
+    font-weight: 700;
+    font-size: 1.7rem;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-size: 1rem;
+    opacity: 0.95;
+    margin-bottom: 2rem;
+    line-height: 1.4;
+  }
+
+  .btn-logout {
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    color: white;
+    border-radius: 10px;
+    padding: 0.6rem 1.2rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.35);
+      transform: scale(1.05);
+    }
+  }
+}
+
+/* 🧾 RIGHT FORM PANEL */
+.form-panel {
+  flex: 1.2;
+  padding: 2rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  h3 {
+    color: #0a5446;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 1rem;
+
+    label {
+      font-weight: 600;
+      color: #0a5446;
+      margin-bottom: 0.25rem;
+    }
+
+    input,
+    textarea,
+    select {
+      border: 1.8px solid #c7e4da;
+      border-radius: 10px;
+      padding: 0.6rem 0.9rem;
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+
+      &:focus {
+        outline: none;
+        border-color: #16a085;
+        box-shadow: 0 0 6px rgba(22, 160, 133, 0.3);
+      }
+    }
+  }
+
+  button {
+    background: linear-gradient(90deg, #0a7956, #16a085);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 0.8rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-top: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      transform: scale(1.03);
+      background: linear-gradient(90deg, #149174, #20c997);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+/* 📁 Upload Section (After Org Created) */
+.upload-section {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+  text-align: center;
+  padding: 3rem 2rem;
+  width: 90%;
+  max-width: 600px;
+  animation: fadeUp 0.6s ease;
+  margin-bottom: 3rem; // ✅ prevents footer overlap
+
+  h3 {
+    color: #0a5446;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+  }
+
+  input[type='file'] {
+    margin-top: 1rem;
+    border: 2px dashed #16a085;
+    border-radius: 10px;
+    padding: 1rem;
+    width: 100%;
+    cursor: pointer;
+    background: #f8fcfb;
+    transition: 0.3s;
+
+    &:hover {
+      background: #eaf8f5;
+    }
+  }
+
+  .file-preview {
+    margin-top: 1rem;
+    background: #f2f9f7;
+    border: 1px dashed #16a085;
+    border-radius: 8px;
+    padding: 0.6rem;
+    max-height: 160px;
+    overflow-y: auto;
+
+    p {
+      font-size: 0.9rem;
+      color: #0a5446;
+      margin: 0.25rem 0;
+    }
+  }
+
+  button {
+    margin-top: 1.5rem;
+    background: linear-gradient(90deg, #0a7956, #16a085);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 0.8rem 1.4rem;
+    font-weight: 600;
+    transition: 0.3s;
+
+    &:hover {
+      transform: scale(1.03);
+      background: linear-gradient(90deg, #149174, #20c997);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+    }
+  }
+}
+
+/* ✅ Success Message (After Upload) */
+.upload-success {
+  background: #eaf8f5;
+  border: 2px solid #bde5d6;
+  border-radius: 16px;
+  text-align: center;
+  padding: 3rem 2rem;
+  max-width: 550px;
+  width: 90%;
+  animation: fadeIn 0.7s ease;
+  margin-bottom: 4rem;
+
+  h3 {
+    color: #0a5446;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+
+  p {
+    color: #0a5446;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .btn-logout {
+    background: linear-gradient(90deg, #0a7956, #16a085);
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    padding: 0.7rem 1.4rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #149174, #20c997);
+    }
+  }
+}
+
+/* 📱 Responsive */
+@media (max-width: 992px) {
+  .create-org-card {
+    flex-direction: column;
+    max-width: 95%;
+  }
+
+  .info-panel {
+    text-align: center;
+    align-items: center;
+  }
+
+  .form-panel {
+    padding: 1.5rem;
+  }
+
+  .upload-section,
+  .upload-success {
+    width: 95%;
+    padding: 2rem 1.5rem;
+  }
+}
+
+/* ✨ Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

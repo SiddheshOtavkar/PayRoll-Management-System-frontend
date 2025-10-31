@@ -1,0 +1,58 @@
+<div class="org-card">
+  <h3>Organizations Under Your Bank</h3>
+
+  <!-- ✅ Loader (optional) -->
+  <div class="loading" *ngIf="isLoading">Loading organizations...</div>
+
+  <!-- ✅ Table for desktop, cards for mobile -->
+  <div class="table-wrapper" *ngIf="!isLoading && organizations.length > 0">
+    <table class="org-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Contact</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let org of organizations">
+          <td>{{ org.orgId }}</td>
+          <td>{{ org.orgName }}</td>
+          <td>{{ org.contactEmail }}</td>
+          <td>
+            <span
+              [class.pending]="org.status === 'PENDING'"
+              [class.verified]="org.status === 'VERIFIED'"
+            >
+              {{ org.status }}
+            </span>
+          </td>
+          <td>{{ org.contactNumber }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- ✅ Mobile Card View -->
+    <div class="org-card-mobile" *ngFor="let org of organizations">
+      <div class="org-field"><strong>ID:</strong> {{ org.orgId }}</div>
+      <div class="org-field"><strong>Name:</strong> {{ org.orgName }}</div>
+      <div class="org-field"><strong>Email:</strong> {{ org.contactEmail }}</div>
+      <div class="org-field">
+        <strong>Status:</strong>
+        <span
+          [class.pending]="org.status === 'PENDING'"
+          [class.verified]="org.status === 'VERIFIED'"
+        >
+          {{ org.status }}
+        </span>
+      </div>
+      <div class="org-field"><strong>Contact:</strong> {{ org.contactNumber }}</div>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && organizations.length === 0" class="empty">
+    No organizations found.
+  </div>
+</div>

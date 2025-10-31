@@ -1,0 +1,103 @@
+.payroll-container {
+  padding: 2rem;
+  background: #f5faff;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  color: #004d99;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.org-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.org-card {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: all 0.3s;
+
+  &:hover {
+    transform: scale(1.03);
+    background: #eaf3ff;
+  }
+
+  &.active {
+    border: 2px solid #007acc;
+    background: #e0f3ff;
+  }
+}
+
+.action-section {
+  margin-top: 2rem;
+
+  input {
+    margin-right: 1rem;
+    padding: 0.4rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+
+  .btn-disburse {
+    background: linear-gradient(90deg, #007acc, #00b4d8);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+      transform: scale(1.05);
+      background: linear-gradient(90deg, #0096c7, #48cae4);
+    }
+  }
+}
+
+.payroll-history {
+  margin-top: 2rem;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+
+    th, td {
+      padding: 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid #eee;
+    }
+
+    th {
+      background: #007acc;
+      color: white;
+    }
+
+    td.success {
+      color: #00b894;
+      font-weight: 600;
+    }
+
+    td.failed {
+      color: #e17055;
+      font-weight: 600;
+    }
+
+    a {
+      color: #007acc;
+      text-decoration: none;
+      font-weight: 500;
+    }
+  }
+}

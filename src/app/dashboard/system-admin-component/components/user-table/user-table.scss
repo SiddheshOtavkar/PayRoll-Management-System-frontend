@@ -1,0 +1,150 @@
+.user-table {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 1.8rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+  transition: 0.3s ease-in-out;
+
+  .toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.4rem;
+
+    h3 {
+      color: #0a6d68;
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-refresh {
+      background: linear-gradient(135deg, #1b8e88, #0f6965);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(27, 142, 136, 0.3);
+      }
+
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+
+  .table-container {
+    overflow-x: auto;
+    border-radius: 12px;
+    background: #fdfefe;
+    border: 1px solid #e5f5f4;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+    border-radius: 10px;
+    overflow: hidden;
+
+    th,
+    td {
+      padding: 0.9rem 1.2rem;
+      border-bottom: 1px solid #e8f3f2;
+      text-align: left;
+    }
+
+    th {
+      background: #eafaf8;
+      color: #0a6d68;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    td {
+      color: #222;
+      font-size: 0.92rem;
+      background: #fff;
+      transition: background 0.2s;
+    }
+
+    tr:hover td {
+      background: #f9fffe;
+    }
+
+    .status-active {
+      color: #00916e;
+      font-weight: 600;
+    }
+
+    .status-inactive {
+      color: #e63946;
+      font-weight: 600;
+    }
+  }
+
+  .loading,
+  .empty {
+    text-align: center;
+    color: #666;
+    font-size: 1rem;
+    padding: 1.2rem 0;
+    font-style: italic;
+  }
+
+  // ✅ Responsive
+  @media (max-width: 768px) {
+    padding: 1.2rem;
+    border-radius: 12px;
+
+    .toolbar {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.5rem;
+
+      h3 {
+        font-size: 1.2rem;
+      }
+
+      .btn-refresh {
+        align-self: flex-end;
+        padding: 0.4rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    table {
+      display: block;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      border: none;
+      th,
+      td {
+        white-space: nowrap;
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    .toolbar {
+      h3 {
+        font-size: 1.1rem;
+      }
+      .btn-refresh {
+        padding: 0.35rem 0.8rem;
+      }
+    }
+
+    table {
+      min-width: 600px;
+    }
+  }
+}

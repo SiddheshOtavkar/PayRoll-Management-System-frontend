@@ -1,0 +1,71 @@
+<div class="employee-management">
+  <h2>👥 Employee Management</h2>
+
+  <!-- Tabs -->
+  <div class="tabs">
+    <button [class.active]="activeSubTab === 'pending'" (click)="activeSubTab = 'pending'">
+      Pending Employees
+    </button>
+    <button [class.active]="activeSubTab === 'approved'" (click)="activeSubTab = 'approved'">
+      Approved Employees
+    </button>
+  </div>
+
+  <!-- Pending Employees -->
+  <div *ngIf="activeSubTab === 'pending'">
+    <div *ngIf="isLoading" class="loading">Loading...</div>
+
+    <table *ngIf="!isLoading && pendingEmployees.length > 0" class="employee-table">
+      <thead>
+        <tr>
+          <th>User ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of pendingEmployees">
+          <td>{{ emp.userId }}</td>
+          <td>{{ emp.username || emp.email?.split('@')[0] }}</td>
+          <td>{{ emp.email }}</td>
+          <td><span class="status pending">{{ emp.status }}</span></td>
+          <td>
+            <button class="btn-approve" (click)="approveEmployee(emp.userId)">Approve</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="!isLoading && pendingEmployees.length === 0" class="empty">No pending employees 🎉</p>
+  </div>
+
+  <!-- Approved Employees -->
+  <div *ngIf="activeSubTab === 'approved'">
+    <div *ngIf="isLoading" class="loading">Loading...</div>
+
+    <table *ngIf="!isLoading && approvedEmployees.length > 0" class="employee-table">
+      <thead>
+        <tr>
+          <th>Employee ID</th>
+          <th>Username</th>
+          <th>Email</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let emp of approvedEmployees">
+          <td>{{ emp.employeeId }}</td>
+          <td>{{ emp.username }}</td>
+          <td>{{ emp.email }}</td>
+          <td><span class="status approved">{{ emp.status }}</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="!isLoading && approvedEmployees.length === 0" class="empty">
+      No approved employees yet.
+    </p>
+  </div>
+</div>

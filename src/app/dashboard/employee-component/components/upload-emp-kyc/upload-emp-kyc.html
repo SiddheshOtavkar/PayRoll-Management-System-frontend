@@ -1,0 +1,52 @@
+<div class="kyc-container">
+  <h2>📄 Upload Your KYC Documents</h2>
+
+  <!-- Upload Form -->
+  <div class="upload-card">
+    <div class="form-group">
+      <label for="docType">Select Document Type</label>
+      <select id="docType" [(ngModel)]="selectedDocType">
+        <option value="">-- Select --</option>
+        <option *ngFor="let type of documentTypes" [value]="type">
+          {{ type }}
+        </option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="file">Choose File</label>
+      <input type="file" (change)="onFileSelected($event)" />
+    </div>
+
+    <button class="btn-upload" (click)="uploadDocument()" [disabled]="isUploading">
+      {{ isUploading ? 'Uploading...' : 'Upload Document' }}
+    </button>
+  </div>
+
+  <!-- Uploaded Docs -->
+  <div class="uploaded-list" *ngIf="uploadedDocs.length > 0">
+    <h3>📁 Uploaded Documents</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Uploaded By</th>
+          <th>View</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let doc of uploadedDocs">
+          <td>{{ doc.docType }}</td>
+          <td>{{ doc.uploadedBy }}</td>
+          <td>
+            <a [href]="doc.documentUrl" target="_blank">🔗 View</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!uploadedDocs.length && !isLoadingDocs" class="no-docs">
+    <p>No documents uploaded yet.</p>
+  </div>
+</div>

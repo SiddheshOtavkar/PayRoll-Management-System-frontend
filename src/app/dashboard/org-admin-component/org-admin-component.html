@@ -1,0 +1,125 @@
+<div class="dashboard-container" *ngIf="!isLoading">
+  <!-- ================= NO ORGANIZATION YET ================= -->
+  <div *ngIf="!organization" class="no-org-container">
+    <app-create-organization (organizationCreated)="onOrganizationCreated()"></app-create-organization>
+  </div>
+
+  <!-- ================= PENDING ORGANIZATION ================= -->
+  <div *ngIf="organization && organization.status !== 'VERIFIED'" class="pending-approval">
+    <div class="pending-card">
+      <h2>⏳ Organization Pending Verification</h2>
+      <p>
+        Your organization <b>{{ organization.orgName }}</b> is awaiting Bank Admin approval.
+      </p>
+      <p class="status">Current Status: <span>{{ organization.status }}</span></p>
+      <button class="btn-refresh" (click)="fetchOrgDetails()">🔄 Refresh Status</button>
+      <button class="btn-logout" (click)="logout()">Logout</button>
+    </div>
+  </div>
+
+  <!-- ================= VERIFIED ORGANIZATION DASHBOARD ================= -->
+  <div *ngIf="organization && organization.status === 'VERIFIED'" class="main-layout">
+    <aside class="sidebar" [class.open]="sidebarOpen">
+      <div class="logo"><i class="bi bi-building-check"></i><span>Org Admin</span></div>
+
+      <ul class="nav-menu">
+        <li [class.active]="activeTab === 'profile'" (click)="setActiveTab('profile')">🧑 Profile</li>
+        <li [class.active]="activeTab === 'organization'" (click)="setActiveTab('organization')">🏢 Organization</li>
+        <li [class.active]="activeTab === 'employees'" (click)="setActiveTab('employees')">👥 Employees</li>
+        <li [class.active]="activeTab === 'assign-salary'" (click)="setActiveTab('assign-salary')">💼 Assign Salary</li>
+        <li [class.active]="activeTab === 'bank'" (click)="setActiveTab('bank')">🏦 Bank Details</li>
+        <li [class.active]="activeTab === 'grievances'" (click)="setActiveTab('grievances')">📨 Grievances</li>
+      </ul>
+
+      <button class="btn-logout" (click)="logout()">
+        <i class="bi bi-box-arrow-right"></i> Logout
+      </button>
+    </aside>
+
+    <main class="main-content">
+      <div class="mobile-header">
+        <button class="menu-btn" (click)="toggleSidebar()"><i class="bi bi-list"></i></button>
+        <h2>Org Admin Dashboard</h2>
+      </div>
+
+      <!-- PROFILE -->
+      <section *ngIf="activeTab === 'profile' && profile" class="profile-section">
+        <div class="profile-card">
+          <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="avatar" />
+          <h3>{{ profile.fullName || profile.username }}</h3>
+          <p>{{ profile.email }}</p>
+          <span class="role-badge">{{ profile.role?.replace('ROLE_', '') }}</span>
+
+          <div class="details">
+            <p><strong>User ID:</strong> {{ profile.userId }}</p>
+            <p><strong>Full Name:</strong> {{ profile.fullName || 'N/A' }}</p>
+            <p><strong>Phone:</strong> {{ profile.phoneNumber || 'N/A' }}</p>
+            <p><strong>Status:</strong> {{ profile.status || 'Active' }}</p>
+            <p *ngIf="profile.organizationId"><strong>Organization ID:</strong> {{ profile.organizationId }}</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ORGANIZATION -->
+      <section *ngIf="activeTab === 'organization'">
+        <app-organization-info [org]="organization"></app-organization-info>
+      </section>
+
+      <!-- EMPLOYEES -->
+      <section *ngIf="activeTab === 'employees'">
+        <app-employee-management [orgId]="organization.orgId"></app-employee-management>
+      </section>
+
+      <!-- ASSIGN SALARY -->
+      <section *ngIf="activeTab === 'assign-salary'">
+        <app-assign-salary [orgId]="organization.orgId"></app-assign-salary>
+      </section>
+
+      <!-- BANK SECTION -->
+      <section *ngIf="activeTab === 'bank'">
+        <div class="form-card" *ngIf="orgBank; else bankLoading">
+          <h3>🏦 Organization Bank Account</h3>
+          <p><strong>Account Number:</strong> {{ orgBank.accountNumber }}</p>
+          <p><strong>Holder Name:</strong> {{ orgBank.holderName }}</p>
+          <p><strong>Status:</strong> {{ orgBank.status }}</p>
+          <p><strong>Current Balance:</strong> ₹{{ orgBank.balance | number : '1.0-0' }}</p>
+          <button class="btn-download" (click)="downloadPassbook(orgBank.accountNumber)">📘 Download Passbook</button>
+        </div>
+
+        <ng-template #bankLoading>
+          <div class="loading">Loading Bank Account Details...</div>
+        </ng-template>
+      </section>
+
+      <!-- ✅ GRIEVANCES -->
+      <section *ngIf="activeTab === 'grievances'">
+        <h3>Employee Grievances</h3>
+
+        <div *ngIf="grievances && grievances.length > 0; else noGrievances">
+          <div class="grievance-list">
+            <div class="grievance-card" *ngFor="let g of grievances">
+              <h4>{{ g.subject }}</h4>
+              <p><strong>Employee ID:</strong> {{ g.employeeId }}</p>
+              <p>{{ g.description }}</p>
+              <span class="status" [ngClass]="g.status">{{ g.status }}</span>
+              <p *ngIf="g.adminReply"><strong>Reply:</strong> {{ g.adminReply }}</p>
+
+              <div *ngIf="g.status !== 'RESOLVED'" class="reply-box">
+                <textarea [(ngModel)]="replyText[g.id]" rows="2" placeholder="Type reply..."></textarea>
+                <button class="btn" (click)="replyToGrievance(g.id)">Send Reply</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <ng-template #noGrievances>
+          <p style="text-align:center; color:#555; margin-top:1rem;">No grievances found yet.</p>
+        </ng-template>
+      </section>
+
+      <section *ngIf="activeTab === 'kyc-view'">
+        <app-kyc-view></app-kyc-view>
+      </section>
+    </main>
+  </div>
+</div>

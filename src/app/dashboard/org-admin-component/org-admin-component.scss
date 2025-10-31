@@ -1,0 +1,420 @@
+.dashboard-container {
+  font-family: 'Poppins', sans-serif;
+  color: #0a5446;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #f7faf9;
+  animation: fadeIn 0.4s ease-in-out;
+
+  /* ================= LOADING ================= */
+  .loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-size: 1.4rem;
+    color: #0a5446;
+  }
+
+  /* ================= MAIN LAYOUT ================= */
+  .main-layout {
+    display: flex;
+    height: 100%;
+  }
+
+  /* ================= SIDEBAR ================= */
+  .sidebar {
+    width: 240px;
+    background: linear-gradient(180deg, #0a7956, #16a085);
+    color: white;
+    padding: 1.5rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: fixed;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    transition: left 0.3s ease;
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+      i {
+        font-size: 1.6rem;
+      }
+    }
+
+    .nav-menu {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      li {
+        padding: 0.8rem 1rem;
+        border-radius: 10px;
+        cursor: pointer;
+        margin-bottom: 0.6rem;
+        font-weight: 500;
+        transition: all 0.3s ease;
+
+        &:hover,
+        &.active {
+          background: rgba(255, 255, 255, 0.25);
+          transform: scale(1.03);
+        }
+      }
+    }
+
+    .btn-logout {
+      margin-top: 1rem;
+      background: rgba(255, 255, 255, 0.25);
+      border: none;
+      color: white;
+      padding: 0.6rem 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.3s;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.4);
+      }
+    }
+
+    &.open {
+      left: 0;
+    }
+  }
+
+  /* ================= MAIN CONTENT ================= */
+  .main-content {
+    flex: 1;
+    margin-left: 240px;
+    padding: 1.8rem;
+    background: #f7faf9;
+    overflow-y: auto;
+    min-height: 100vh;
+    transition: margin-left 0.3s ease;
+
+    .mobile-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.2rem;
+
+      h2 {
+        font-weight: 700;
+        color: #0a5446;
+      }
+
+      .menu-btn {
+        background: transparent;
+        border: none;
+        font-size: 1.6rem;
+        cursor: pointer;
+        color: #0a5446;
+      }
+    }
+
+    /* PROFILE SECTION */
+    .profile-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 18px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      text-align: center;
+      max-width: 420px;
+      margin: 0 auto;
+      animation: fadeIn 0.5s ease-in-out;
+
+      .avatar {
+        width: 90px;
+        border-radius: 50%;
+        margin-bottom: 1rem;
+      }
+
+      h3 {
+        color: #0a5446;
+        font-weight: 700;
+        margin-bottom: 0.3rem;
+      }
+
+      .role-badge {
+        display: inline-block;
+        background: #16a085;
+        color: white;
+        padding: 0.3rem 0.8rem;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        margin-top: 0.4rem;
+      }
+
+      .details {
+        margin-top: 1.2rem;
+        text-align: left;
+        color: #2f4f4f;
+
+        p {
+          font-size: 0.95rem;
+          line-height: 1.5;
+          margin-bottom: 0.4rem;
+
+          strong {
+            color: #0a5446;
+          }
+        }
+      }
+    }
+
+    /* SALARY SECTION */
+    .salary-card {
+      background: white;
+      padding: 1.8rem;
+      border-radius: 16px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+      max-width: 600px;
+      margin: 2rem auto;
+      animation: fadeIn 0.4s ease;
+
+      h3 {
+        color: #0a5446;
+        margin-bottom: 1rem;
+        font-weight: 700;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+
+        td {
+          padding: 0.6rem 0;
+          border-bottom: 1px solid #e0e0e0;
+        }
+
+        td:first-child {
+          font-weight: 600;
+          color: #0a5446;
+        }
+      }
+
+      .total {
+        text-align: right;
+        font-size: 1.1rem;
+        font-weight: 700;
+        color: #16a085;
+        margin-top: 0.8rem;
+      }
+    }
+
+    /* KYC & BANK SECTION */
+    .form-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+      max-width: 600px;
+      margin: 2rem auto;
+      animation: fadeIn 0.4s ease;
+
+      h3 {
+        color: #0a5446;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-weight: 500;
+      }
+
+      input,
+      select {
+        width: 100%;
+        padding: 0.7rem;
+        margin-bottom: 1rem;
+        border: 1px solid #d0d0d0;
+        border-radius: 8px;
+        outline: none;
+        font-family: inherit;
+
+        &:focus {
+          border-color: #16a085;
+          box-shadow: 0 0 4px rgba(22, 160, 133, 0.3);
+        }
+      }
+
+      .btn {
+        background: linear-gradient(90deg, #0a7956, #16a085);
+        border: none;
+        color: #fff;
+        padding: 0.8rem 1.5rem;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.3s;
+
+        &:hover {
+          transform: scale(1.03);
+          box-shadow: 0 4px 10px rgba(22, 160, 133, 0.3);
+        }
+      }
+    }
+
+    /* ================= GRIEVANCE SECTION ================= */
+    .grievance-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.2rem;
+      margin-top: 1.2rem;
+
+      .grievance-card {
+        background: white;
+        border-radius: 16px;
+        padding: 1rem 1.3rem;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.06);
+        animation: fadeIn 0.4s ease;
+
+        h4 {
+          color: #0a5446;
+          margin-bottom: 0.4rem;
+        }
+
+        p {
+          color: #4b635c;
+          margin-bottom: 0.2rem;
+        }
+
+        .status {
+          display: inline-block;
+          padding: 0.3rem 0.6rem;
+          border-radius: 6px;
+          font-weight: 600;
+          font-size: 0.8rem;
+
+          &.PENDING {
+            background: #fff3cd;
+            color: #b37f00;
+          }
+
+          &.RESOLVED {
+            background: #d4edda;
+            color: #0a7956;
+          }
+        }
+      }
+    }
+
+    .reply-box {
+      margin-top: 1rem;
+
+      textarea {
+        width: 100%;
+        padding: 0.6rem;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        resize: none;
+        font-family: inherit;
+      }
+
+      .btn {
+        margin-top: 0.5rem;
+        background: linear-gradient(90deg, #0a7956, #16a085);
+        color: white;
+        border: none;
+        padding: 0.6rem 1.2rem;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: 0.3s;
+
+        &:hover {
+          transform: scale(1.05);
+        }
+      }
+    }
+  }
+
+  /* ================= RESPONSIVE ================= */
+  @media (max-width: 768px) {
+    .sidebar {
+      position: fixed;
+      left: -100%;
+      width: 220px;
+
+      &.open {
+        left: 0;
+      }
+    }
+
+    .main-content {
+      margin-left: 0;
+
+      .mobile-header {
+        display: flex;
+      }
+
+      .profile-card,
+      .form-card,
+      .salary-card {
+        margin: 1rem;
+      }
+    }
+  }
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ✅ BANK SECTION STYLING */
+.form-card {
+  .btn-download {
+    margin-top: 1rem;
+    background: linear-gradient(90deg, #007bff, #00aaff);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+      background: linear-gradient(90deg, #0099ff, #00ccff);
+      transform: scale(1.05);
+    }
+  }
+
+  p {
+    font-size: 0.95rem;
+    color: #0a5446;
+    margin: 0.3rem 0;
+
+    strong {
+      color: #0a5446;
+      font-weight: 600;
+    }
+  }
+
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+}

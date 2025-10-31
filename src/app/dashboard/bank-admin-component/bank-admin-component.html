@@ -1,0 +1,107 @@
+<div class="dashboard-container">
+  <!-- ===== MOBILE HEADER ===== -->
+  <div class="mobile-header">
+    <button class="menu-btn" (click)="toggleSidebar()">
+      <i class="bi bi-list"></i>
+    </button>
+    <h2>Bank Admin Dashboard</h2>
+  </div>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" [class.open]="sidebarOpen">
+    <div class="logo">
+      <i class="bi bi-bank2"></i>
+      <span>Bank Admin</span>
+    </div>
+
+    <ul class="nav-menu">
+      <li [class.active]="activeTab === 'profile'" (click)="setActiveTab('profile')">🏠 Profile</li>
+      <li [class.active]="activeTab === 'organizations'" (click)="setActiveTab('organizations')">
+        🏢 Organizations
+      </li>
+      <li [class.active]="activeTab === 'verify'" (click)="setActiveTab('verify')">
+        ✅ Verify Organizations
+      </li>
+      <li [class.active]="activeTab === 'kyc'" (click)="setActiveTab('kyc')">📄 View KYC Docs</li>
+      <li [class.active]="activeTab === 'admins'" (click)="setActiveTab('admins')">
+        👨‍💼 View All Admins
+      </li>
+      <li [class.active]="activeTab === 'payroll'" (click)="setActiveTab('payroll')">
+        💸 Payroll Disbursal
+      </li>
+      <li [class.active]="activeTab === 'vendor'" (click)="setActiveTab('vendor')">
+        🏦 Vendor Payment
+      </li>
+    </ul>
+
+    <button class="btn-logout" (click)="logout()">
+      <i class="bi bi-box-arrow-right"></i> Logout
+    </button>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+    <!-- ✅ PROFILE SECTION -->
+    <section class="profile-section" *ngIf="activeTab === 'profile' && profile">
+      <div class="profile-card">
+        <div class="profile-header">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+            alt="Admin"
+            class="avatar"
+          />
+          <div>
+            <h2>{{ profile.firstName }} {{ profile.lastName }}</h2>
+            <p class="role-badge">
+              {{ profile.role?.replace('ROLE_', '').replace('_', ' ') }}
+            </p>
+          </div>
+        </div>
+
+        <div class="profile-body">
+          <div class="info-item">
+            <label>Email</label>
+            <p>{{ profile.email }}</p>
+          </div>
+          <div class="info-item">
+            <label>Username</label>
+            <p>{{ profile.username }}</p>
+          </div>
+          <div class="info-item">
+            <label>Phone</label>
+            <p>{{ profile.phone || 'N/A' }}</p>
+          </div>
+          <div class="info-item">
+            <label>Status</label>
+            <p [class.approved]="profile.approved" [class.pending]="!profile.approved">
+              {{ profile.approved ? 'Approved ✅' : 'Pending ⏳' }}
+            </p>
+          </div>
+          <div class="info-item">
+            <label>Last Login</label>
+            <p>{{ profile.lastLogin || 'Never' }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DYNAMIC TAB SECTION ===== -->
+    <section class="tab-section">
+      <!-- ✅ Organizations under this Bank -->
+      <app-bank-org-list *ngIf="activeTab === 'organizations'"></app-bank-org-list>
+
+      <!-- ✅ Verify Organizations -->
+      <app-org-verification *ngIf="activeTab === 'verify'"></app-org-verification>
+
+      <!-- ✅ View KYC Docs -->
+      <app-view-org-kyc *ngIf="activeTab === 'kyc'"></app-view-org-kyc>
+
+      <app-view-all-admins *ngIf="activeTab === 'admins'"></app-view-all-admins>
+
+      <app-bank-payroll-disbursal *ngIf="activeTab === 'payroll'"></app-bank-payroll-disbursal>
+
+      <app-vendor-payment-component *ngIf="activeTab === 'vendor'"></app-vendor-payment-component>
+      
+    </section>
+  </main>
+</div>

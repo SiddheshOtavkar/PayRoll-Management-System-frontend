@@ -1,0 +1,42 @@
+<div class="kyc-view-container" *ngIf="!isLoading; else loading">
+  <h2>📄 Employee KYC Documents</h2>
+
+  <div *ngIf="employees.length > 0; else noEmployees">
+    <div class="employee-card" *ngFor="let emp of employees">
+      <div class="emp-header" (click)="toggleDocs(emp)">
+        <strong>{{ emp.email }}</strong> — {{ emp.designation }}
+        <span class="expand-indicator">{{ expandedEmployeeId === emp.employeeId ? '▲' : '▼' }}</span>
+      </div>
+
+      <div class="docs-list" *ngIf="expandedEmployeeId === emp.employeeId">
+        <div *ngIf="emp.documents.length > 0; else noDocs">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Uploaded By</th>
+                <th>View</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let doc of emp.documents">
+                <td>{{ doc.docType }}</td>
+                <td>{{ doc.uploadedBy }}</td>
+                <td><a [href]="doc.documentUrl" target="_blank">🔗 View</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <ng-template #noDocs><p>No KYC documents uploaded yet.</p></ng-template>
+      </div>
+    </div>
+  </div>
+
+  <ng-template #noEmployees>
+    <p>No employees found in your organization.</p>
+  </ng-template>
+</div>
+
+<ng-template #loading>
+  <p>Loading KYC data...</p>
+</ng-template>

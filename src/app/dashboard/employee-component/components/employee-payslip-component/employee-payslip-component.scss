@@ -1,0 +1,90 @@
+.payslip-container {
+  background: #fff;
+  border-radius: 16px;
+  padding: 1.8rem;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  max-width: 700px;
+  margin: 2rem auto;
+  animation: fadeIn 0.4s ease;
+
+  h3 {
+    color: #0a5446;
+    font-weight: 700;
+    margin-bottom: 1.2rem;
+    text-align: center;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+
+    th,
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+
+    th {
+      background: #f5f9f8;
+      color: #0a5446;
+      font-weight: 600;
+    }
+
+    .success {
+      color: #0a8749;
+      font-weight: 600;
+    }
+
+    .failed {
+      color: #c91d1d;
+      font-weight: 600;
+    }
+  }
+
+  .btn-view {
+    background: linear-gradient(90deg, #0a7956, #16a085);
+    border: none;
+    border-radius: 8px;
+    padding: 6px 12px;
+    color: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s ease;
+
+    &:hover {
+      background: linear-gradient(90deg, #16a085, #0a7956);
+      transform: scale(1.03);
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  .no-slips {
+    text-align: center;
+    color: #555;
+    padding: 20px;
+  }
+}
+
+.loading {
+  text-align: center;
+  color: #0a5446;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 2rem;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,34 @@
+<nav class="navbar navbar-expand-lg shadow-sm custom-navbar">
+  <div class="container-fluid">
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold" routerLink="/">
+      <span class="brand-title">Payroll</span>
+      <span class="brand-highlight">Management</span>
+    </a>
+
+    <!-- Hamburger Button -->
+    <button
+      class="navbar-toggler ms-auto"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarNav"
+      aria-controls="navbarNav"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <i class="bi bi-list toggler-icon"></i>
+    </button>
+  </div>
+
+  <!-- Collapsible Menu -->
+  <div class="collapse navbar-collapse custom-collapse" id="navbarNav">
+    <ul class="navbar-nav nav-buttons align-items-center">
+      <li class="nav-item">
+        <a routerLink="/login" class="btn btn-outline-light">Login</a>
+      </li>
+      <li class="nav-item">
+        <a routerLink="/register" class="btn btn-outline-light">Register</a>
+      </li>
+    </ul>
+  </div>
+</nav>

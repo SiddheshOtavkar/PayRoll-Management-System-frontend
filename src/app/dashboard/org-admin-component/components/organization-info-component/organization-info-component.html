@@ -1,0 +1,24 @@
+<div class="org-info-container" *ngIf="org">
+  <div class="status-banner" [ngClass]="isVerified ? 'verified' : 'pending'">
+    <i class="bi" [ngClass]="isVerified ? 'bi-check-circle-fill' : 'bi-hourglass-split'"></i>
+    <span *ngIf="isVerified">Organization Verified ✅</span>
+    <span *ngIf="!isVerified">Organization Pending Verification ⏳</span>
+  </div>
+
+  <div class="org-card">
+    <h3>{{ org.orgName }}</h3>
+    <p><b>Email:</b> {{ org.contactEmail }}</p>
+    <p><b>Contact:</b> {{ org.contactNumber }}</p>
+    <p><b>Address:</b> {{ org.address }}</p>
+    <p><b>Bank ID:</b> {{ org.bankId }}</p>
+    <p><b>Status:</b> 
+      <span [ngClass]="isVerified ? 'status-verified' : 'status-pending'">{{ org.status }}</span>
+    </p>
+    <p><b>Created At:</b> {{ org.createdAt | date:'medium' }}</p>
+  </div>
+</div>
+
+<div class="no-org" *ngIf="!org">
+  <i class="bi bi-exclamation-triangle-fill"></i>
+  <p>No organization data available.</p>
+</div>

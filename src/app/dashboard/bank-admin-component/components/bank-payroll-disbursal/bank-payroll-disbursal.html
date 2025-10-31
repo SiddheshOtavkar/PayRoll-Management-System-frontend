@@ -1,0 +1,77 @@
+<div class="payroll-container" *ngIf="!loading; else loadingBlock">
+  <h2 class="title">💸 Payroll Disbursal</h2>
+
+  <!-- ✅ Organization List -->
+  <div class="org-list" *ngIf="orgs.length > 0; else noOrgs">
+    <div
+      *ngFor="let org of orgs"
+      class="org-card"
+      [class.active]="selectedOrg?.orgId === org.orgId"
+      (click)="selectedOrg = org; loadPayrollHistory(org.orgId)"
+    >
+      <h4>{{ org.orgName }}</h4>
+      <p><strong>Org ID:</strong> {{ org.orgId }}</p>
+      <p><strong>Status:</strong> {{ org.status }}</p>
+    </div>
+  </div>
+
+  <ng-template #noOrgs>
+    <p class="no-data">No verified organizations found under your bank.</p>
+  </ng-template>
+
+  <!-- ✅ Disburse Payroll Section -->
+  <div class="action-section" *ngIf="selectedOrg">
+    <h3>Disburse Payroll for: {{ selectedOrg.orgName }}</h3>
+
+    <label>Select Month</label>
+    <input type="month" [formControl]="monthControl" />
+
+    <button class="btn-disburse" (click)="disburseSalary()" [disabled]="loading">
+      {{ loading ? 'Processing...' : 'Disburse Salary' }}
+    </button>
+  </div>
+
+  <!-- ✅ Payroll History Table -->
+  <div class="payroll-history" *ngIf="payrollHistory.length > 0">
+    <h3>Payroll History</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Employee ID</th>
+          <th>Month</th>
+          <th>Amount (₹)</th>
+          <th>Status</th>
+          <th>Salary Slip</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let record of payrollHistory">
+          <td>{{ record.employeeId }}</td>
+          <td>{{ record.payrollMonth }}</td>
+          <td>{{ record.amount | number: '1.0-0' }}</td>
+          <td
+            [class.success]="record.status === 'SUCCESS'"
+            [class.failed]="record.status === 'FAILED'"
+          >
+            {{ record.status }}
+          </td>
+          <td>
+            <a
+              *ngIf="record.documentUrl"
+              [href]="backendBaseUrl + record.documentUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              📄 View Slip
+            </a>
+            <span *ngIf="!record.documentUrl">N/A</span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<ng-template #loadingBlock>
+  <p class="loading-text">⏳ Loading organizations...</p>
+</ng-template>

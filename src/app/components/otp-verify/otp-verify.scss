@@ -1,0 +1,51 @@
+@import '../forgot-password/forgot-password.scss'; // reuse same base styles
+
+.fade-in {
+  animation: fadeIn 0.4s ease-in-out;
+}
+
+/* ✅ Red and Green Text Styles */
+.text-success {
+  color: #148f89;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.text-danger {
+  color: #d9534f;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* ✅ Button tweaks for consistency */
+.btn-reset,
+.btn-register {
+  border-radius: 10px;
+  padding: 0.75rem;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+}
+
+.btn-reset {
+  background: linear-gradient(90deg, #20a39e, #2bb5ae);
+  color: white;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: linear-gradient(90deg, #1e918c, #259b95);
+    transform: scale(1.02);
+    box-shadow: 0 4px 10px rgba(32, 163, 158, 0.4);
+  }
+}
+
+.btn-register {
+  background: linear-gradient(90deg, #ffe8a3, #f4a261);
+  color: #114542;
+  transition: all 0.3s ease;
+
+  &:hover {
+    background: linear-gradient(90deg, #f6c90e, #f4a261);
+    transform: scale(1.02);
+    box-shadow: 0 4px 10px rgba(255, 185, 54, 0.3);
+  }
+}

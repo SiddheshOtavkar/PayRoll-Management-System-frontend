@@ -1,0 +1,97 @@
+<div class="dashboard-container">
+  <!-- ===== MOBILE HEADER ===== -->
+  <div class="mobile-header">
+    <button class="menu-btn" (click)="toggleSidebar()">
+      <i class="bi bi-list"></i>
+    </button>
+    <h2>System Admin Dashboard</h2>
+  </div>
+
+  <!-- ===== SIDEBAR ===== -->
+  <aside class="sidebar" [class.open]="sidebarOpen">
+    <div class="logo">
+      <i class="bi bi-shield-lock"></i>
+      <span>System Admin</span>
+    </div>
+
+    <ul class="nav-menu">
+      <li [class.active]="activeTab === 'summary'" (click)="setActiveTab('summary')">🏠 Profile</li>
+      <li [class.active]="activeTab === 'organizations'" (click)="setActiveTab('organizations')">
+        🏢 Organizations
+      </li>
+      <li [class.active]="activeTab === 'admins'" (click)="setActiveTab('admins')">🧑‍💼 Admins</li>
+      <!-- <li [class.active]="activeTab === 'users'" (click)="setActiveTab('users')">👥 Users</li> -->
+      <li [class.active]="activeTab === 'employees'" (click)="setActiveTab('employees')">
+        💼 Employees
+      </li>
+      <li [class.active]="activeTab === 'banks'" (click)="setActiveTab('banks')">🏦 Banks</li>
+    </ul>
+
+    <button class="btn-logout" (click)="logout()">
+      <i class="bi bi-box-arrow-right"></i> Logout
+    </button>
+  </aside>
+
+  <!-- ===== MAIN CONTENT ===== -->
+  <main class="main-content">
+    <!-- ✅ PROFILE SECTION (only on Profile tab) -->
+    <section class="profile-section" *ngIf="activeTab === 'summary' && profile">
+      <div class="profile-card">
+        <div class="profile-header">
+          <img
+            src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+            alt="Admin"
+            class="avatar"
+          />
+          <div>
+            <h2>{{ profile.firstName }} {{ profile.lastName }}</h2>
+            <p class="role-badge">
+              {{ profile.role?.replace('ROLE_', '').replace('_', ' ') }}
+            </p>
+          </div>
+        </div>
+
+        <div class="profile-body">
+          <div class="info-item">
+            <label>Email</label>
+            <p>{{ profile.email }}</p>
+          </div>
+          <div class="info-item">
+            <label>Username</label>
+            <p>{{ profile.username }}</p>
+          </div>
+          <div class="info-item">
+            <label>Phone</label>
+            <p>{{ profile.phone || 'N/A' }}</p>
+          </div>
+          <div class="info-item">
+            <label>Status</label>
+            <p>{{ profile.status }}</p>
+          </div>
+          <div class="info-item">
+            <label>Approved</label>
+            <p [class.approved]="profile.approved" [class.pending]="!profile.approved">
+              {{ profile.approved ? 'Approved ✅' : 'Pending ⏳' }}
+            </p>
+          </div>
+          <div class="info-item">
+            <label>Last Login</label>
+            <p>{{ profile.lastLogin || 'Never' }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DYNAMIC TAB SECTION ===== -->
+    <section class="tab-section">
+      <!-- ✅ Show Organization Table when clicked -->
+      <app-organization-table *ngIf="activeTab === 'organizations'"></app-organization-table>
+      <app-admin-table *ngIf="activeTab === 'admins'"></app-admin-table>
+      <!-- <app-user-table *ngIf="activeTab === 'users'"></app-user-table> -->
+
+      <!-- ✅ Future Tabs -->
+      <!-- <app-employee-table *ngIf="activeTab === 'employees'"></app-employee-table> -->
+      <!-- <app-bank-table *ngIf="activeTab === 'banks'"></app-bank-table> -->
+    </section>
+  </main>
+</div>

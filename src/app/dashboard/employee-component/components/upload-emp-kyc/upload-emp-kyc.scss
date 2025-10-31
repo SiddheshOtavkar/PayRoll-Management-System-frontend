@@ -1,0 +1,68 @@
+.kyc-container {
+  background: #f7fbfa;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  max-width: 600px;
+  margin: 2rem auto;
+}
+
+.upload-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  select,
+  input[type='file'] {
+    width: 100%;
+    padding: 0.5rem;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+  }
+}
+
+.btn-upload {
+  width: 100%;
+  background: #00897b;
+  color: white;
+  border: none;
+  padding: 0.8rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-upload:hover {
+  background: #00695c;
+}
+
+.uploaded-list {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    th,
+    td {
+      text-align: left;
+      padding: 0.6rem;
+      border-bottom: 1px solid #eee;
+    }
+  }
+}
+
+.no-docs {
+  text-align: center;
+  color: #555;
+  font-style: italic;
+}

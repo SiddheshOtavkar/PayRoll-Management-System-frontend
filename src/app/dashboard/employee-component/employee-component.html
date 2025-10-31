@@ -1,0 +1,169 @@
+<div class="dashboard-container" *ngIf="!isLoading; else loading">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar" [class.open]="sidebarOpen">
+    <div class="logo">
+      <i class="bi bi-person-badge"></i>
+      <span>Employee</span>
+    </div>
+
+    <ul class="nav-menu">
+      <li [class.active]="activeTab === 'profile'" (click)="setActiveTab('profile')">🧑 Profile</li>
+      <!-- <li [class.active]="activeTab === 'salary'" (click)="setActiveTab('salary')">💰 Salary</li> -->
+      <li [class.active]="activeTab === 'bank'" (click)="setActiveTab('bank')">🏦 Bank Details</li>
+      <li [class.active]="activeTab === 'kyc'" (click)="setActiveTab('kyc')">📄 KYC Upload</li>
+      <li [class.active]="activeTab === 'grievances'" (click)="setActiveTab('grievances')">
+        📨 Grievances
+      </li>
+      <li [class.active]="activeTab === 'payslip'" (click)="setActiveTab('payslip')">📑 Payslip</li>
+    </ul>
+
+    <button class="btn-logout" (click)="logout()">
+      <i class="bi bi-box-arrow-right"></i> Logout
+    </button>
+  </aside>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-content">
+    <div class="mobile-header">
+      <button class="menu-btn" (click)="toggleSidebar()"><i class="bi bi-list"></i></button>
+      <h2>Employee Dashboard</h2>
+    </div>
+
+    <!-- PROFILE -->
+    <section *ngIf="activeTab === 'profile' && employee" class="profile-section">
+      <div class="profile-card">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="avatar" />
+        <h3>{{ employee.email }}</h3>
+        <p>{{ employee.designation }}</p>
+        <span class="role-badge">{{ employee.status }}</span>
+
+        <div class="details">
+          <p><strong>Employee ID:</strong> {{ employee.employeeId }}</p>
+          <p><strong>Organization ID:</strong> {{ employee.orgId }}</p>
+          <p><strong>Status:</strong> {{ employee.status }}</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SALARY -->
+    <section *ngIf="activeTab === 'salary' && salary">
+      <div class="salary-card">
+        <h3>💰 Salary Breakdown</h3>
+        <table>
+          <tr>
+            <td>Basic Pay</td>
+            <td>₹{{ salary.basic }}</td>
+          </tr>
+          <tr>
+            <td>HRA</td>
+            <td>₹{{ salary.hra }}</td>
+          </tr>
+          <tr>
+            <td>DA</td>
+            <td>₹{{ salary.da }}</td>
+          </tr>
+          <tr>
+            <td>PF</td>
+            <td>₹{{ salary.pf }}</td>
+          </tr>
+        </table>
+        <div class="total">Total: ₹{{ salary.total }}</div>
+      </div>
+    </section>
+
+    <!-- BANK -->
+    <section *ngIf="activeTab === 'bank' && bank">
+      <div class="form-card">
+        <h3>🏦 Bank Details</h3>
+
+        <p><strong>Account Number:</strong> {{ bank.accountNumber }}</p>
+        <p *ngIf="bank.holderName"><strong>Holder Name:</strong> {{ bank.holderName }}</p>
+        <p *ngIf="bank.status"><strong>Status:</strong> {{ bank.status }}</p>
+
+        <!-- ✅ NEW BALANCE LINE -->
+        <p *ngIf="bank.balance !== undefined">
+          <strong>Current Balance:</strong> ₹{{ bank.balance | number : '1.0-2' }}
+        </p>
+
+        <button class="btn-download" (click)="downloadPassbook(bank.accountNumber)">
+          📘 Download Passbook
+        </button>
+
+        <!-- ✅ OPTIONAL REFRESH BUTTON -->
+        <button style="margin-left: 1rem" class="btn-download" (click)="fetchEmployeeBankAccount()">
+          🔄 Refresh Balance
+        </button>
+      </div>
+    </section>
+
+    <!-- GRIEVANCES -->
+    <section *ngIf="activeTab === 'grievances'">
+      <div class="form-card">
+        <h3>Raise New Grievance</h3>
+        <label>Subject:</label>
+        <input [(ngModel)]="newGrievance.subject" placeholder="Enter subject" />
+
+        <label>Description:</label>
+        <textarea
+          [(ngModel)]="newGrievance.description"
+          rows="3"
+          placeholder="Describe your issue"
+        ></textarea>
+
+        <button class="btn" (click)="raiseGrievance()">Submit</button>
+      </div>
+
+      <!-- Existing form above -->
+      <div class="grievance-list">
+        <div class="grievance-card" *ngFor="let g of grievances">
+          <h4>{{ g.subject }}</h4>
+          <p>{{ g.description }}</p>
+          <p>
+            <strong>Status:</strong>
+            <span class="status" [ngClass]="g.status">{{ g.status }}</span>
+          </p>
+
+          <p *ngIf="g.adminReply">💬 <strong>Admin Reply:</strong> {{ g.adminReply }}</p>
+        </div>
+      </div>
+      <p *ngIf="grievances.length === 0" style="text-align: center; color: #555; margin-top: 1rem">
+        No grievances found yet.
+      </p>
+
+      <!-- <div class="grievance-list">
+        <div class="grievance-card" *ngFor="let g of grievances">
+          <h4>{{ g.subject }}</h4>
+          <p>{{ g.description }}</p>
+          <span class="status" [ngClass]="g.status">{{ g.status }}</span>
+          <p *ngIf="g.adminReply"><strong>Reply:</strong> {{ g.adminReply }}</p>
+        </div>
+      </div> -->
+    </section>
+
+    <!-- KYC -->
+    <section *ngIf="activeTab === 'kyc'">
+      <app-upload-emp-kyc></app-upload-emp-kyc>
+    </section>
+
+    <!-- PAYSLIP -->
+    <section *ngIf="activeTab === 'payslip'">
+      <app-employee-payslip-component></app-employee-payslip-component>
+    </section>
+  </main>
+</div>
+
+<!-- ================= LOADING STATE ================= -->
+<ng-template #loading>
+  <div
+    style="
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-size: 1.3rem;
+      color: #0a5446;
+    "
+  >
+    Loading Employee Profile...
+  </div>
+</ng-template>

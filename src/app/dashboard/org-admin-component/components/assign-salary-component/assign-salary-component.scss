@@ -1,0 +1,66 @@
+.assign-salary {
+  padding: 2rem;
+  background: #f8fafc;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+  h2 {
+    color: #0f766e;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .loading {
+    text-align: center;
+    font-weight: 500;
+    color: #64748b;
+  }
+
+  .salary-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+
+    th,
+    td {
+      padding: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    th {
+      background: #0f766e;
+      color: white;
+    }
+
+    select {
+      padding: 5px 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    .btn-assign {
+      background: #0f766e;
+      color: white;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: 0.2s;
+
+      &:hover {
+        background: #115e59;
+      }
+    }
+  }
+
+  .empty {
+    text-align: center;
+    color: #64748b;
+    font-style: italic;
+    margin-top: 1rem;
+  }
+}
